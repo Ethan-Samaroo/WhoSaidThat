@@ -13,7 +13,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Who Said That?",
+  title: {
+    default: "Who Said That?",
+    template: "%s · Who Said That?",
+  },
   description:
     "A multiplayer party game where friends guess who liked a video or sent a message.",
 };
@@ -28,6 +31,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // Keeps page changes instant while globals.css makes section links scroll smoothly.
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>

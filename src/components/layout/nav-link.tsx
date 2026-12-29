@@ -9,7 +9,7 @@ type NavLinkProps = {
 
 /**
  * Renders a nav item as a link, or as an inert button while it has no page.
- * Home is the only page, so any real link is the current one. Once more pages
+ * Home is the only app page, so any real link is the current one. Once more pages
  * exist, compare `href` with `usePathname()` in a Client Component instead.
  */
 export function NavLink({ href, className, children }: NavLinkProps) {

@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import { ActionCard } from "@/components/dashboard/action-card";
 import { PageFrame } from "@/components/layout/page-frame";
 import { JoinIcon, PlusIcon } from "@/components/ui/icons";
 
-export default function HomePage() {
+export const metadata: Metadata = {
+  title: "Home",
+};
+
+export default function DashboardPage() {
   return (
     <PageFrame title="Home">
       <div className="flex flex-col gap-10 lg:gap-12">

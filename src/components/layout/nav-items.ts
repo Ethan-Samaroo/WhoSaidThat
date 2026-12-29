@@ -16,7 +16,7 @@ export type NavItem = {
 
 /** Shared by the sidebar and the mobile tab bar. */
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Home", icon: HomeIcon, href: "/" },
+  { label: "Home", icon: HomeIcon, href: "/dashboard" },
   { label: "Play", icon: PlayIcon },
   { label: "Friends", icon: FriendsIcon },
   { label: "Connections", icon: ConnectionsIcon },
