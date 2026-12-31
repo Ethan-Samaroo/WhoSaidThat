@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { ActionCard } from "@/components/dashboard/action-card";
 import { PageFrame } from "@/components/layout/page-frame";
 import { JoinIcon, PlusIcon } from "@/components/ui/icons";
+import { requireOnboardedProfile } from "@/lib/auth/session";
 
 export const metadata: Metadata = {
   title: "Home",
 };
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  await requireOnboardedProfile();
+
   return (
     <PageFrame title="Home">
       <div className="flex flex-col gap-10 lg:gap-12">

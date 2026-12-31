@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { LogoIcon } from "@/components/ui/icons";
-import { ComingSoon } from "./coming-soon";
 
 const SECTION_LINKS = [
   { label: "How It Works", href: "/#how-it-works" },
@@ -36,7 +35,12 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <ComingSoon label="Sign In" />
+        <Link
+          href="/login"
+          className="flex h-11 items-center text-sm font-medium underline-offset-8 hover:text-accent hover:underline"
+        >
+          Sign In
+        </Link>
       </div>
     </header>
   );

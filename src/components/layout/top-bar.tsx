@@ -1,3 +1,4 @@
+import { SignOutButton } from "@/components/auth/sign-out-button";
 import { LogoIcon, UserIcon } from "@/components/ui/icons";
 
 export function TopBar({ title }: { title: string }) {
@@ -10,15 +11,18 @@ export function TopBar({ title }: { title: string }) {
             {title}
           </h1>
         </div>
-        {/* Placeholder until accounts exist. */}
-        <button
-          type="button"
-          aria-disabled="true"
-          aria-label="Profile"
-          className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-muted transition-colors hover:text-foreground"
-        >
-          <UserIcon width={20} height={20} />
-        </button>
+        <div className="flex shrink-0 items-center gap-4">
+          <SignOutButton className="h-11 text-sm font-medium text-muted transition-colors hover:text-foreground" />
+          {/* Placeholder until the profile page exists. */}
+          <button
+            type="button"
+            aria-disabled="true"
+            aria-label="Profile"
+            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-muted transition-colors hover:text-foreground"
+          >
+            <UserIcon width={20} height={20} />
+          </button>
+        </div>
       </div>
     </header>
   );
