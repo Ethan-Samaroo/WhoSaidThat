@@ -1,11 +1,13 @@
 import Image from "next/image";
+import { UserIcon } from "./icons";
 
 type AvatarProps = {
-  name: string;
-  url?: string | null;
+  /** Left out before the person has chosen a name. */
+  name?: string;
+  url?: string;
 };
 
-/** Decorative: always shown beside the person's name. Without a photo, shows their initial. */
+/** Decorative: always shown beside text. Without a photo, shows an initial or an icon. */
 export function Avatar({ name, url }: AvatarProps) {
   return (
     <span
@@ -15,9 +17,11 @@ export function Avatar({ name, url }: AvatarProps) {
       {url ? (
         // Unoptimized because the link is private and changes often, and the file is small.
         <Image src={url} alt="" width={96} height={96} unoptimized />
-      ) : (
+      ) : name ? (
         // Spreading keeps an emoji or other long character whole.
         [...name][0].toUpperCase()
+      ) : (
+        <UserIcon width={40} height={40} />
       )}
     </span>
   );

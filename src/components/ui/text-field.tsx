@@ -11,6 +11,7 @@ type TextFieldProps = {
   error?: string;
   /** "none" stops phones from capitalizing the first letter. */
   autoCapitalize?: "none";
+  required?: boolean;
 };
 
 export function TextField({
@@ -22,6 +23,7 @@ export function TextField({
   hint,
   error,
   autoCapitalize,
+  required,
 }: TextFieldProps) {
   const noteId = `${name}-note`;
 
@@ -35,6 +37,7 @@ export function TextField({
         id={name}
         name={name}
         type="text"
+        required={required}
         autoComplete="off"
         autoCapitalize={autoCapitalize}
         spellCheck={false}

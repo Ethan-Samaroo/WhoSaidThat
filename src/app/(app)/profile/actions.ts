@@ -3,16 +3,10 @@
 import { refresh } from "next/cache";
 import { requireOnboardedProfile } from "@/lib/auth/session";
 import {
-  AVATAR_BUCKET,
-  AVATAR_MAX_BYTES,
-  AVATAR_TYPE,
-  getAvatarPath,
-} from "@/lib/profiles/avatar";
-import { cleanAvatar } from "@/lib/profiles/clean-avatar";
-import {
   normalizeDisplayName,
   validateDisplayName,
 } from "@/lib/profiles/display-name";
+import { saveAvatar } from "@/lib/profiles/save-avatar";
 import { validateUsername } from "@/lib/profiles/username";
 import { createClient } from "@/lib/supabase/server";
 
@@ -63,31 +57,9 @@ export async function uploadAvatar(
   formData: FormData,
 ): Promise<string | undefined> {
   const { id } = await requireOnboardedProfile();
+  const problem = await saveAvatar(id, formData.get("avatar"));
+  if (problem) return problem;
 
-  const file = formData.get("avatar");
-  if (!(file instanceof File)) return "Choose a photo.";
-  if (file.size > AVATAR_MAX_BYTES) {
-    return "That photo is too large. Try another one.";
-  }
-  const photo = await cleanAvatar(new Uint8Array(await file.arrayBuffer()));
-  if (!photo) return "We couldn't open that photo. Try another one.";
-
-  // This client uses the user's own session, so the Storage policies apply to it.
-  const supabase = await createClient();
-  const path = getAvatarPath(id);
-  const { error: uploadError } = await supabase.storage
-    .from(AVATAR_BUCKET)
-    .upload(path, photo, { contentType: AVATAR_TYPE, upsert: true });
-  if (uploadError) return "We couldn't save your photo. Try again.";
-
-  const { data: saved, error } = await supabase
-    .from("profiles")
-    .update({ avatar_url: path })
-    .eq("id", id)
-    .select("id");
-  if (error || saved.length === 0) {
-    return "We couldn't save your photo. Try again.";
-  }
-
+  // Also gives the header, which is in the app layout, a link to the new photo.
   refresh();
 }

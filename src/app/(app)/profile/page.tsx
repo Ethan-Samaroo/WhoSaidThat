@@ -4,19 +4,15 @@ import { AvatarPicker } from "@/components/profile/avatar-picker";
 import { JoinDate } from "@/components/profile/join-date";
 import { ProfileForm } from "@/components/profile/profile-form";
 import { requireOnboardedProfile } from "@/lib/auth/session";
-import { AVATAR_BUCKET } from "@/lib/profiles/avatar";
-import { createClient } from "@/lib/supabase/server";
+import { createAvatarLink } from "@/lib/profiles/avatar-link";
 
 export const metadata: Metadata = {
   title: "Profile",
 };
 
-const AVATAR_LINK_SECONDS = 60 * 60;
-
 export default async function ProfilePage() {
   const profile = await requireOnboardedProfile();
-  const avatarUrl =
-    profile.avatar_url && (await createAvatarLink(profile.avatar_url));
+  const avatarUrl = await createAvatarLink(profile.avatar_url);
 
   return (
     <PageFrame title="Profile">
@@ -54,13 +50,4 @@ export default async function ProfilePage() {
       </div>
     </PageFrame>
   );
-}
-
-/** Photos are private, so this link expires. Without one, the page shows an initial instead. */
-async function createAvatarLink(path: string) {
-  const supabase = await createClient();
-  const { data } = await supabase.storage
-    .from(AVATAR_BUCKET)
-    .createSignedUrl(path, AVATAR_LINK_SECONDS);
-  return data?.signedUrl;
 }
