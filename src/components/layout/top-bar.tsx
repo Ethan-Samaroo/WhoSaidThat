@@ -1,5 +1,6 @@
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { LogoIcon, UserIcon } from "@/components/ui/icons";
+import { NavLink } from "./nav-link";
 
 export function TopBar({ title }: { title: string }) {
   return (
@@ -13,15 +14,13 @@ export function TopBar({ title }: { title: string }) {
         </div>
         <div className="flex shrink-0 items-center gap-4">
           <SignOutButton className="h-11 text-sm font-medium text-muted transition-colors hover:text-foreground" />
-          {/* Placeholder until the profile page exists. */}
-          <button
-            type="button"
-            aria-disabled="true"
-            aria-label="Profile"
-            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-muted transition-colors hover:text-foreground"
+          <NavLink
+            href="/profile"
+            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-muted transition-colors hover:text-foreground aria-[current=page]:bg-surface-raised aria-[current=page]:text-accent"
           >
             <UserIcon width={20} height={20} />
-          </button>
+            <span className="sr-only">Profile</span>
+          </NavLink>
         </div>
       </div>
     </header>

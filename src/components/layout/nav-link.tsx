@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
 type NavLinkProps = {
@@ -7,12 +10,10 @@ type NavLinkProps = {
   children: ReactNode;
 };
 
-/**
- * Renders a nav item as a link, or as an inert button while it has no page.
- * Home is the only app page, so any real link is the current one. Once more pages
- * exist, compare `href` with `usePathname()` in a Client Component instead.
- */
+/** Renders a nav item as a link, or as an inert button while it has no page. */
 export function NavLink({ href, className, children }: NavLinkProps) {
+  const pathname = usePathname();
+
   if (!href) {
     return (
       <button type="button" aria-disabled="true" className={className}>
@@ -22,7 +23,11 @@ export function NavLink({ href, className, children }: NavLinkProps) {
   }
 
   return (
-    <Link href={href} aria-current="page" className={className}>
+    <Link
+      href={href}
+      aria-current={pathname === href ? "page" : undefined}
+      className={className}
+    >
       {children}
     </Link>
   );

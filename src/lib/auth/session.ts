@@ -16,7 +16,9 @@ export const getProfile = cache(async () => {
 
   const { data: profile, error } = await supabase
     .from("profiles")
-    .select("display_name, onboarding_completed")
+    .select(
+      "id, username, display_name, avatar_url, created_at, onboarding_completed",
+    )
     .eq("id", data.claims.sub)
     .maybeSingle();
   // Show the error page instead of treating a database problem as signed out.
