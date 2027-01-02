@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import { ActionCard } from "@/components/dashboard/action-card";
 import { PageFrame } from "@/components/layout/page-frame";
-import { JoinIcon, PlusIcon } from "@/components/ui/icons";
+import { JoinIcon, PlayIcon, PlusIcon } from "@/components/ui/icons";
 import { requireOnboardedProfile } from "@/lib/auth/session";
+import { getOpenRoom } from "@/lib/rooms/queries";
+import { getGameModeTitle } from "@/lib/rooms/settings";
 
 export const metadata: Metadata = {
   title: "Home",
 };
 
 export default async function DashboardPage() {
-  await requireOnboardedProfile();
+  const { id } = await requireOnboardedProfile();
+  const openRoom = await getOpenRoom(id);
 
   return (
     <PageFrame title="Home">
@@ -25,15 +28,26 @@ export default async function DashboardPage() {
         </section>
 
         <section aria-label="Start playing" className="grid gap-4 md:grid-cols-2">
-          <ActionCard
-            icon={PlusIcon}
-            title="Create Game"
-            description="Start a room for your group."
-            variant="primary"
-          />
+          {openRoom ? (
+            <ActionCard
+              icon={PlayIcon}
+              title="Return to your room"
+              description={`${openRoom.code} · ${getGameModeTitle(openRoom.game_mode)}`}
+              href={`/rooms/${openRoom.code}`}
+              variant="primary"
+            />
+          ) : (
+            <ActionCard
+              icon={PlusIcon}
+              title="Create Room"
+              description="Start a room for your group."
+              href="/rooms/new"
+              variant="primary"
+            />
+          )}
           <ActionCard
             icon={JoinIcon}
-            title="Join Game"
+            title="Join Room"
             description="Jump into a friend's room."
           />
         </section>
