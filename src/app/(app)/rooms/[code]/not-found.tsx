@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PageFrame } from "@/components/layout/page-frame";
 
-/** Looks the same for a room that doesn't exist and a room the user isn't in. */
+/** For addresses that can't be a room code. */
 export default function RoomNotFound() {
   return (
     <PageFrame title="Room">
@@ -10,7 +10,7 @@ export default function RoomNotFound() {
           Room not found
         </h2>
         <p className="mt-2 leading-7 text-muted">
-          It may have been closed, or you might not be in it.
+          Room codes have six letters and numbers. Check the link and try again.
         </p>
         <Link
           href="/dashboard"

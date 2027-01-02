@@ -37,9 +37,9 @@ export async function updateSession(request: NextRequest) {
 
   // Do not run code between createServerClient and getClaims, and do not remove this call:
   // it is what refreshes an expired session.
-  await supabase.auth.getClaims();
+  const { data } = await supabase.auth.getClaims();
 
   // Return this exact response. A different one must copy its cookies and cache headers,
   // or the browser and server sessions fall out of sync.
-  return supabaseResponse;
+  return { response: supabaseResponse, isSignedIn: data !== null };
 }

@@ -10,13 +10,26 @@ export const metadata: Metadata = {
   title: "Home",
 };
 
-export default async function DashboardPage() {
-  const { id } = await requireOnboardedProfile();
-  const openRoom = await getOpenRoom(id);
+export default async function DashboardPage({
+  searchParams,
+}: PageProps<"/dashboard">) {
+  await requireOnboardedProfile();
+  const openRoom = await getOpenRoom();
+  // Set when the host closes a room while this user is in it. Only used to pick a message.
+  const { room } = await searchParams;
 
   return (
     <PageFrame title="Home">
       <div className="flex flex-col gap-10 lg:gap-12">
+        {room === "closed" && !openRoom && (
+          <p
+            role="status"
+            className="rounded-2xl border border-border bg-surface px-5 py-4 font-medium"
+          >
+            The host closed the room.
+          </p>
+        )}
+
         <section>
           <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
             Welcome to Who Said That?
@@ -45,11 +58,15 @@ export default async function DashboardPage() {
               variant="primary"
             />
           )}
-          <ActionCard
-            icon={JoinIcon}
-            title="Join Room"
-            description="Jump into a friend's room."
-          />
+          {/* Players can only be in one open room. */}
+          {!openRoom && (
+            <ActionCard
+              icon={JoinIcon}
+              title="Join Room"
+              description="Jump into a friend's room."
+              href="/rooms/join"
+            />
+          )}
         </section>
       </div>
     </PageFrame>

@@ -10,7 +10,7 @@ type TextFieldProps = {
   /** Replaces the hint while there's a problem. */
   error?: string;
   /** "none" stops phones from capitalizing the first letter. */
-  autoCapitalize?: "none";
+  autoCapitalize?: "none" | "characters";
   required?: boolean;
 };
 

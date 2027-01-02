@@ -32,8 +32,8 @@ export function isMaxPlayers(value: number): boolean {
   return Number.isInteger(value) && value >= MIN_PLAYERS && value <= MAX_PLAYERS;
 }
 
-/** Accepts lowercase letters. Returns undefined when it can't be a room code. */
+/** Accepts lowercase letters and spaces. Returns undefined when it can't be a room code. */
 export function parseRoomCode(value: string): string | undefined {
-  const code = value.toUpperCase();
+  const code = value.replace(/\s/g, "").toUpperCase();
   return CODE_FORMAT.test(code) ? code : undefined;
 }

@@ -1,4 +1,6 @@
 import type { NextRequest } from "next/server";
+import { getProfile } from "@/lib/auth/session";
+import { forgetInvite, getInvitePath } from "@/lib/rooms/invite";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -12,8 +14,15 @@ export async function GET(request: NextRequest) {
   if (code) {
     const supabase = await createClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    // The dashboard sends people who haven't chosen a display name to onboarding.
-    return redirectTo(error ? "/login?error=failed" : "/dashboard");
+    if (error) return redirectTo("/login?error=failed");
+
+    const invitePath = await getInvitePath();
+    // New users still need the invite when they finish onboarding.
+    if (invitePath && (await getProfile())?.onboarding_completed) {
+      await forgetInvite();
+    }
+    // Both pages send people who haven't chosen a display name to onboarding.
+    return redirectTo(invitePath ?? "/dashboard");
   }
 
   // Google reports a cancelled sign-in as access_denied. Supabase uses that value for its own
@@ -24,7 +33,7 @@ export async function GET(request: NextRequest) {
   return redirectTo(`/login?error=${isCancelled ? "cancelled" : "failed"}`);
 }
 
-/** Only ever called with fixed paths, so a crafted link can't send people to another site. */
+/** Only ever called with paths in this app, so a crafted link can't send people elsewhere. */
 function redirectTo(path: string) {
   return new Response(null, {
     status: 303,

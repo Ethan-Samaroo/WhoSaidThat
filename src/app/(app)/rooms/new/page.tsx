@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 };
 
 export default async function NewRoomPage() {
-  const { id } = await requireOnboardedProfile();
-  const openRoom = await getOpenRoom(id);
+  await requireOnboardedProfile();
+  const openRoom = await getOpenRoom();
   if (openRoom) redirect(`/rooms/${openRoom.code}`);
 
   return (

@@ -7,6 +7,7 @@ import {
   validateDisplayName,
 } from "@/lib/profiles/display-name";
 import { saveAvatar } from "@/lib/profiles/save-avatar";
+import { forgetInvite, getInvitePath } from "@/lib/rooms/invite";
 import { createClient } from "@/lib/supabase/server";
 
 export type OnboardingErrors = {
@@ -56,5 +57,7 @@ export async function completeOnboarding(
   });
   if (error) return { form: "We couldn't save your profile. Try again." };
 
-  redirect("/dashboard");
+  const invitePath = await getInvitePath();
+  await forgetInvite();
+  redirect(invitePath ?? "/dashboard");
 }
